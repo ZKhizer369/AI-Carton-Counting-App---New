@@ -1,3 +1,0 @@
-class ProcessingPlaceholder {
-  const ProcessingPlaceholder();
-}

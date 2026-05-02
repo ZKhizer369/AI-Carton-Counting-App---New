@@ -1,3 +1,0 @@
-class CameraPlaceholder {
-  const CameraPlaceholder();
-}

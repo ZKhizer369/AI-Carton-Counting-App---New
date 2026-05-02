@@ -1,3 +1,0 @@
-class ResultPlaceholder {
-  const ResultPlaceholder();
-}
