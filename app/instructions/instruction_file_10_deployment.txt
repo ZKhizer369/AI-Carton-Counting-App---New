@@ -1,0 +1,44 @@
+Instruction File 10 — Build & Deployment
+
+1. Objective
+Generate a production-ready Android APK and deploy the app to a physical device for real-world testing.
+
+2. Context
+The full application is now complete. This step ensures the app is packaged correctly and functions outside the development environment.
+
+3. Inputs
+- Fully completed project from Instruction Files 01–09
+- Android device for testing
+
+4. Constraints
+- Build for Android only
+- Ensure offline functionality remains intact
+- No debug configurations in final build
+- Optimize for release mode
+
+5. Steps to Execute
+- Configure Android build settings for release:
+  - Set version name and code
+  - Enable release mode
+- Generate signed APK:
+  - Create keystore
+  - Sign APK properly
+- Build release APK using Flutter build tools
+- Transfer APK to Android device
+- Install and run app on device
+- Perform real-world testing:
+  - Capture images
+  - Run full pipeline
+  - Verify results
+
+6. Expected Output
+- Successfully generated APK file
+- App installs and runs on Android device
+- Full functionality works outside development environment
+
+7. Validation Rules
+- App installs without errors
+- No crashes during real usage
+- All features work offline
+- Performance matches expected benchmarks
+- Results remain accurate in real scenarios

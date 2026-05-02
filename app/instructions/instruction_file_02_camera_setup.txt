@@ -1,0 +1,57 @@
+Instruction File 02 — Camera Setup & Capture Flow
+
+1. Objective
+Implement the camera interface and controlled image capture flow for capturing a single image of stacked boxes.
+
+2. Context
+The app requires a strict capture process to ensure accurate AI detection later. The camera screen must guide the user to take a properly aligned image of a full box column.
+
+3. Inputs
+- Existing Flutter project from Instruction File 01
+- Organized folder structure already in place
+
+4. Constraints
+- Use Flutter camera plugin (official or stable package only)
+- Do not implement AI detection yet
+- Capture only a single image (no video)
+- Enforce a guided capture experience (no free capture)
+- UI must prioritize alignment and usability
+- No backend or internet usage
+
+5. Steps to Execute
+- Install and configure camera plugin in Flutter project
+- Implement camera initialization service inside /features/camera
+- Create Camera Screen UI:
+  - Live camera preview
+  - Overlay frame (guide box alignment)
+  - Instruction text:
+    - "Stand straight"
+    - "Capture full column"
+    - "Avoid tilt"
+- Add capture button:
+  - Captures a single image
+  - Saves image temporarily in memory or local storage
+- Lock orientation to portrait mode
+- Disable multi-capture (only one image per session)
+- After capture:
+  - Navigate to a preview screen
+- Create Preview Screen:
+  - Show captured image
+  - Buttons:
+    - Retake
+    - Continue (placeholder for next step)
+
+6. Expected Output
+- Camera opens successfully
+- User sees guided overlay UI
+- Image capture works reliably
+- Captured image is displayed in preview screen
+- Navigation between camera and preview works correctly
+
+7. Validation Rules
+- Camera initializes without errors
+- Overlay is visible and properly aligned
+- Image capture produces a valid image file
+- Retake resets camera state correctly
+- No AI or processing logic is present
+- App remains stable with repeated captures

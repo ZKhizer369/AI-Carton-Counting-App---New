@@ -1,0 +1,3 @@
+class DetectionPlaceholder {
+  const DetectionPlaceholder();
+}

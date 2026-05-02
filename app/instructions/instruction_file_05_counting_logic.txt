@@ -1,0 +1,48 @@
+Instruction File 05 — Box Counting Logic (Grid Formation)
+
+1. Objective
+Convert raw AI detections into a structured grid and calculate the total number of boxes.
+
+2. Context
+The AI model provides bounding boxes for detected objects. These detections must be filtered and organized into a grid (rows × columns) to determine the final count reliably.
+
+3. Inputs
+- Raw detections from Instruction File 04
+  (bounding boxes, confidence scores)
+
+4. Constraints
+- Do not modify AI detection output
+- Must handle slight misalignments in detections
+- Avoid counting duplicates or false positives
+- Assume boxes are stacked in a clean column (no overlap)
+- Keep logic deterministic and explainable
+
+5. Steps to Execute
+- Create processing logic inside /features/processing
+- Filter detections:
+  - Remove low-confidence detections (set threshold)
+  - Remove abnormal sizes (too large/small)
+- Extract center points of each bounding box
+- Group detections into rows:
+  - Based on Y-axis proximity
+- Within each row:
+  - Sort detections along X-axis
+- Count:
+  - Number of rows
+  - Number of columns (based on consistent row length)
+- Calculate total:
+  - total_boxes = rows × columns
+- Store structured grid data for validation step
+
+6. Expected Output
+- Clean grid representation of detections
+- Accurate row and column count
+- Final box count calculated
+
+7. Validation Rules
+- All detections belong to a valid row
+- Rows are consistently aligned
+- No duplicate counting
+- Grid structure is logical and stable
+- Output remains consistent across repeated runs
+- No UI or display logic included

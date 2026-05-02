@@ -1,0 +1,43 @@
+Instruction File 07 — Result Display & Overlay
+
+1. Objective
+Display the final box count along with visual detection overlays on the captured image.
+
+2. Context
+After validation passes, the system must present results clearly to the user. Visual feedback (bounding boxes) helps confirm detection accuracy.
+
+3. Inputs
+- Validated grid data from Instruction File 06
+- Original captured image
+- Detection bounding boxes
+
+4. Constraints
+- Do not modify detection or counting logic
+- UI must be simple and clear
+- Overlay must align correctly with image
+- No reprocessing or AI calls in this step
+
+5. Steps to Execute
+- Create result screen inside /features/result
+- Display captured image
+- Draw bounding boxes overlay on image:
+  - Use detection coordinates
+  - Ensure proper scaling to screen size
+- Display total count prominently
+- Show additional info (optional):
+  - Rows × Columns
+- Add buttons:
+  - Retake (go back to camera)
+  - Confirm (end flow or placeholder)
+
+6. Expected Output
+- Image displayed with accurate bounding box overlay
+- Total count clearly visible
+- Smooth navigation between screens
+
+7. Validation Rules
+- Overlay boxes align correctly with objects
+- Count matches processed result
+- UI does not distort image
+- Retake resets full flow correctly
+- No crashes during rendering

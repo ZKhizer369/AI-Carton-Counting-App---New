@@ -1,0 +1,55 @@
+Instruction File 06 — Validation & Error Handling
+
+1. Objective
+Validate the structured grid and ensure the counted result is reliable. If validation fails, prompt for recapture.
+
+2. Context
+Even with controlled capture, detections may be imperfect. A validation layer ensures only consistent and logical grids are accepted before displaying results.
+
+3. Inputs
+- Grid data from Instruction File 05
+  (rows, columns, structured detections)
+
+4. Constraints
+- Do not modify original detections
+- Validation must be deterministic
+- Must detect incomplete or skewed grids
+- No UI implementation in this step
+- Keep logic lightweight and fast
+
+5. Steps to Execute
+- Create validation module inside /features/processing
+- Perform the following checks:
+
+  Grid Consistency:
+  - Each row has similar number of boxes
+  - Row lengths do not vary beyond tolerance
+
+  Alignment Check:
+  - Boxes in each row are horizontally aligned
+  - Rows are vertically consistent
+
+  Completeness Check:
+  - No major gaps between boxes
+  - No missing boxes in middle positions
+
+  Confidence Check:
+  - Overall average confidence above threshold
+
+- Define validation result:
+  - Valid → proceed
+  - Invalid → flag for retake
+
+- Return validation status and reason (if invalid)
+
+6. Expected Output
+- Boolean validation result (valid / invalid)
+- Reason for failure (if invalid)
+- Clean confirmation for valid grid
+
+7. Validation Rules
+- Validation detects irregular grids accurately
+- False positives (invalid marked as valid) are minimized
+- Runs consistently across different samples
+- No crashes or performance issues
+- No UI or navigation logic included

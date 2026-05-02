@@ -1,0 +1,3 @@
+class ResultPlaceholder {
+  const ResultPlaceholder();
+}

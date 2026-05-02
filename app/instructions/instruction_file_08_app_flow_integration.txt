@@ -1,0 +1,46 @@
+1. Objective
+Connect all independent modules into a complete working pipeline from capture to result display.
+
+2. Context
+All individual components (camera, preprocessing, detection, counting, validation, result) are built separately. This step integrates them into a seamless user flow.
+
+3. Inputs
+- All modules from Instruction Files 01–07
+
+4. Constraints
+- Maintain modular structure
+- No duplication of logic
+- Ensure smooth navigation flow
+- Handle failures gracefully
+- No performance optimization yet
+
+5. Steps to Execute
+- Define main app flow:
+
+  Camera → Capture → Preview → Preprocessing → Detection → Counting → Validation → Result
+
+- Connect navigation between screens
+- Pass data between modules properly:
+  - Captured image → preprocessing
+  - Processed image → detection
+  - Detections → counting
+  - Grid → validation
+  - Valid result → UI
+
+- Handle invalid cases:
+  - If validation fails → redirect to camera with message
+
+- Ensure state management is consistent
+- Avoid blocking UI during processing (use async handling)
+
+6. Expected Output
+- Full working flow from capture to result
+- Data flows correctly across modules
+- User can complete full cycle without errors
+
+7. Validation Rules
+- End-to-end flow works without crashes
+- Each stage receives correct input/output
+- Invalid cases properly handled
+- No redundant processing
+- UI remains responsive throughout
